@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>TraeDesk · 协作工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand">
+      <button class="mobile icon" id="menu" aria-label="展开任务列表" aria-controls="sidebar" aria-expanded="false" data-icon="menu"></button>
+      <svg class="mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#245DE6"/>
+        <path d="M7 9h9l6 7-6 7H7l6-7z" fill="#fff"/>
+        <path d="M19 9h3.8l6 7-6 7H19l6-7z" fill="#A9D6FF"/>
+      </svg>
+      <strong>TraeDesk</strong><span class="brand-text">协作工作台</span>
+    </div>
+    <div class="bar-tools">
+      <button id="cli" aria-haspopup="dialog" class="conn"><span class="dot"></span><span id="cliText">连接中</span></button>
+      <span class="divider"></span>
+      <button id="pause" disabled data-write data-icon="pause">暂停下发</button>
+      <button id="demo" disabled data-write data-icon="demo">本地演练</button>
+      <button id="create" class="primary" disabled data-write data-icon="plus">新建任务</button>
+    </div>
+  </header>
+  <div class="shell">
+    <div id="shade" hidden></div>
+    <aside id="sidebar">
+      <div class="side-heading"><h2>任务列表 <span id="count">0</span></h2>
+        <button class="mobile icon" aria-label="收起任务列表" data-icon="close" id="closeMenu"></button>
+      </div>
+      <label class="search" data-icon="search">
+        <input type="search" id="search" placeholder="搜索任务或项目" aria-label="搜索任务或项目">
+      </label>
+      <div class="filters" id="filters" role="group" aria-label="按任务状态筛选">
+        <button data-filter="all" aria-pressed="true">全部</button>
+        <button data-filter="active" aria-pressed="false">进行中</button>
+        <button data-filter="review" aria-pressed="false">待审查</button>
+      </div>
+      <nav id="tasks" aria-label="任务列表"></nav>
+      <div class="side-footer" id="sync" role="status">正在连接本机服务…</div>
+    </aside>
+    <main id="main">
+      <div class="wrap">
+        <div id="offline" class="notice danger" role="alert" hidden></div>
+        <div id="paused" class="notice warn" hidden>已暂停下发。当前任务不受影响，恢复后将继续处理队列。</div>
+        <section id="welcome">
+          <div class="splash">
+            <div class="flow" aria-hidden="true">
+              <span data-icon="file"></span><i></i><span data-icon="code"></span><i></i><span data-icon="verify"></span>
+            </div>
+            <h1>从一项开发任务开始</h1>
+            <p>在这里跟踪 TRAE 的执行过程，查看代码改动并完成审查。</p>
+            <div class="actions">
+              <button id="firstDemo" class="primary" disabled data-write data-icon="demo">试运行本地演练</button>
+              <button id="firstCreate" disabled data-write data-icon="plus">新建开发任务</button>
+            </div>
+            <small>演练使用独立示例，不调用 TRAE，也不消耗会员额度。</small>
+          </div>
+          <div id="welcomeInfo" class="hint" hidden></div>
+        </section>
+        <section id="workspace" hidden>
+          <header class="job">
+            <div id="jobTitle"></div>
+            <div id="controls" class="actions"></div>
+          </header>
+          <div id="summary"></div>
+          <div class="workbox">
+            <div class="tabs" role="group" aria-label="任务详情">
+              <button data-tab="events" data-icon="live" aria-pressed="true">执行记录</button>
+              <button data-tab="diff" data-icon="diff" aria-pressed="false">代码差异</button>
+              <button data-tab="reviews" data-icon="verify" aria-pressed="false">审查记录</button>
+              <button data-tab="info" data-icon="file" aria-pressed="false">任务说明</button>
+            </div>
+            <section id="events">
+              <div class="promptline">
+                <span id="eventCount"></span>
+                <button class="link" id="follow" aria-pressed="true" data-icon="down">跟随最新</button>
+              </div>
+              <div id="feed" tabindex="0" aria-label="执行事件"></div>
+            </section>
+            <section id="diff" hidden></section>
+            <section id="reviews" hidden></section>
+            <section id="info" hidden></section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <form id="form">
+      <header><h2 id="dialogTitle"></h2><button type="button" data-icon="close" class="icon" id="close" aria-label="关闭窗口"></button></header>
+      <div id="fields"></div>
+      <div id="error" class="notice danger" role="alert" hidden></div>
+      <footer><button type="button" id="cancel">取消</button><button class="primary" type="submit" id="submit">确定</button></footer>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
