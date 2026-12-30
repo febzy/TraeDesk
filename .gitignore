@@ -1,0 +1,10 @@
+data/
+handoff/
+checks/
+*.log
+*.tmp
+.env
+.env.*
+node_modules/
+*.pem
+*.key
